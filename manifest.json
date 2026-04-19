@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "ExpiredDomains Gold Filter",
+  "version": "1.0",
+  "description": "Automatically scan ExpiredDomains.net results, highlight high-quality expired domains using TF/CF/BL/RD scoring, auto-rotate through keywords and pages, and export gold domains to CSV.",
+  "permissions": ["activeTab", "storage", "scripting", "offscreen"],
+  "host_permissions": ["*://*.expireddomains.net/*"],
+  "content_scripts": [
+    {
+      "matches": ["*://*.expireddomains.net/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "ExpiredDomains Gold Filter",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["content.css", "offscreen.html"],
+      "matches":   ["*://*.expireddomains.net/*"]
+    }
+  ]
+}

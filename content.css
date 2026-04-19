@@ -1,0 +1,353 @@
+/* ============================================================
+   ExpiredDomains Gold Filter — content.css  (v0 — fixed)
+   Dark-theme injected panel + table row highlights + toast
+   ============================================================ */
+
+/* ── PANEL ───────────────────────────────────────────────── */
+#edf-panel {
+  position     : fixed;
+  top          : 60px;
+  right        : 12px;
+  z-index      : 2147483647;
+  width        : 340px;
+  max-height   : 92vh;
+  display      : flex;
+  flex-direction: column;
+  background   : #0f172a;
+  border       : 1px solid #1e3a5f;
+  border-radius: 12px;
+  box-shadow   : 0 8px 40px rgba(0,0,0,.7), 0 0 0 1px rgba(99,179,237,.08);
+  font-family  : Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size    : 13px;
+  color        : #e2e8f0;
+  overflow     : hidden;
+}
+
+/* ── HEADER ───────────────────────────────────────────────── */
+#edf-header {
+  display         : flex;
+  align-items     : center;
+  justify-content : space-between;
+  padding         : 10px 14px;
+  background      : linear-gradient(135deg, #1e3a5f 0%, #0f172a 100%);
+  border-bottom   : 1px solid #1e3a5f;
+  cursor          : move;
+  user-select     : none;
+  font-weight     : 700;
+  font-size       : 14px;
+  letter-spacing  : .3px;
+}
+
+#edf-header-btns {
+  display : flex;
+  gap     : 4px;
+}
+
+#edf-header-btns button {
+  background   : rgba(255,255,255,.07);
+  border       : 1px solid rgba(255,255,255,.12);
+  border-radius: 6px;
+  color        : #94a3b8;
+  width        : 24px;
+  height       : 24px;
+  line-height  : 22px;
+  text-align   : center;
+  font-size    : 12px;
+  cursor       : pointer;
+  transition   : background .2s, color .2s;
+  padding      : 0;
+}
+#edf-header-btns button:hover              { background: rgba(255,255,255,.15); color: #f8fafc; }
+#edf-header-btns button#edf-close-btn:hover{ background: #dc2626; color: #fff; }
+
+/* ── BODY ─────────────────────────────────────────────────── */
+#edf-body {
+  overflow-y    : auto;
+  padding       : 0 12px 12px;
+  flex          : 1;
+  scrollbar-width: thin;
+  scrollbar-color: #1e3a5f #0f172a;
+}
+
+/* ── SECTION ─────────────────────────────────────────────── */
+.edf-section { margin-top: 12px; }
+.edf-section-title {
+  font-size     : 10px;
+  font-weight   : 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color         : #4a7fa8;
+  margin-bottom : 6px;
+}
+
+/* ── CRITERIA GRID ───────────────────────────────────────── */
+.edf-criteria-grid {
+  display              : grid;
+  grid-template-columns: 1fr 1fr;
+  gap                  : 6px;
+}
+.edf-criteria-grid label,
+.edf-check {
+  display    : flex;
+  align-items: center;
+  gap        : 5px;
+  font-size  : 12px;
+  color      : #94a3b8;
+}
+.edf-num {
+  width        : 54px;
+  background   : #1e293b;
+  border       : 1px solid #334155;
+  border-radius: 5px;
+  color        : #f1f5f9;
+  padding      : 2px 5px;
+  font-size    : 12px;
+  text-align   : right;
+}
+.edf-num:focus { outline: none; border-color: #3b82f6; }
+
+/* ── KEYWORD PILLS ───────────────────────────────────────── */
+#edf-kw-pills {
+  display  : flex;
+  flex-wrap: flex;
+  gap      : 5px;
+  flex-wrap: wrap;
+}
+.edf-kw-pill {
+  background   : #1e293b;
+  border       : 1px solid #334155;
+  border-radius: 20px;
+  color        : #94a3b8;
+  padding      : 2px 6px 2px 9px;
+  font-size    : 11px;
+  cursor       : pointer;
+  transition   : all .18s;
+  display      : inline-flex;
+  align-items  : center;
+  gap          : 4px;
+}
+.edf-kw-pill:hover  { background: #273548; color: #e2e8f0; }
+.edf-kw-pill.edf-kw-active {
+  background  : #1d4ed8;
+  border-color: #3b82f6;
+  color       : #eff6ff;
+  font-weight : 600;
+}
+
+/* FIX: Remove (✕) button inside each keyword pill */
+.edf-kw-remove {
+  display      : inline-flex;
+  align-items  : center;
+  justify-content: center;
+  width        : 14px;
+  height       : 14px;
+  border-radius: 50%;
+  font-size    : 9px;
+  color        : #64748b;
+  background   : transparent;
+  transition   : background .15s, color .15s;
+  flex-shrink  : 0;
+  cursor       : pointer;
+  line-height  : 1;
+}
+.edf-kw-remove:hover { background: #dc2626; color: #fff; }
+
+/* ── BUTTONS ─────────────────────────────────────────────── */
+.edf-actions  { display: flex; gap: 6px; flex-wrap: wrap; }
+.edf-btn {
+  flex         : 1;
+  min-width    : 80px;
+  border-radius: 7px;
+  border       : none;
+  padding      : 6px 10px;
+  font-size    : 12px;
+  font-weight  : 600;
+  cursor       : pointer;
+  transition   : filter .18s, transform .1s;
+}
+.edf-btn:active   { transform: scale(.97); }
+.edf-btn:hover    { filter: brightness(1.15); }
+.edf-btn-primary  { background: #1d4ed8; color: #eff6ff; }
+.edf-btn-warning  { background: #d97706; color: #fffbeb; }
+.edf-btn-danger   { background: #dc2626; color: #fef2f2; }
+.edf-btn-ghost    { background: #1e293b; color: #94a3b8; border: 1px solid #334155; }
+
+/* ── STATS ───────────────────────────────────────────────── */
+#edf-stats       { font-size: 12px; color: #64748b; }
+#edf-stats b     { color: #f0b429; }
+
+/* ── GOLD DOMAIN LIST ────────────────────────────────────── */
+#edf-gold-list {
+  max-height    : 220px;
+  overflow-y    : auto;
+  display       : flex;
+  flex-direction: column;
+  gap           : 4px;
+  padding-right : 2px;
+}
+
+.edf-domain-row {
+  background   : #1e293b;
+  border       : 1px solid #2d4263;
+  border-radius: 7px;
+  padding      : 6px 8px;
+  display      : flex;
+  flex-wrap    : wrap;
+  align-items  : center;
+  gap          : 4px;
+}
+.edf-domain-name {
+  font-weight: 600;
+  color      : #f0b429;
+  flex       : 1;
+  font-size  : 12px;
+  word-break : break-all;
+}
+.edf-domain-meta  { font-size: 10px; color: #64748b; white-space: nowrap; }
+.edf-domain-actions { display: flex; gap: 3px; flex-basis: 100%; margin-top: 2px; }
+.edf-quick-btn {
+  background     : #0f172a;
+  border         : 1px solid #334155;
+  border-radius  : 4px;
+  color          : #94a3b8;
+  padding        : 1px 6px;
+  font-size      : 10px;
+  text-decoration: none;
+  font-weight    : 500;
+  transition     : all .15s;
+}
+.edf-quick-btn:hover { background: #1d4ed8; border-color: #3b82f6; color: #fff; }
+
+/* FIX: Gold list pagination bar */
+#edf-gold-pager {
+  display    : flex;
+  gap        : 6px;
+  align-items: center;
+  margin-top : 4px;
+}
+#edf-pg-label {
+  flex      : 1;
+  text-align: center;
+  font-size : 11px;
+  color     : #64748b;
+}
+
+/* ── TABLE ROW HIGHLIGHTS ────────────────────────────────── */
+tr.edf-gold {
+  background    : rgba(240,180,41,.12) !important;
+  outline       : 2px solid rgba(240,180,41,.35);
+  outline-offset: -2px;
+}
+tr.edf-good { background: rgba(34,197,94,.08) !important; }
+tr.edf-skip { opacity: .45; }
+
+/* ── BADGE INSIDE CELL ───────────────────────────────────── */
+.edf-badge {
+  display       : inline-block;
+  margin-right  : 5px;
+  font-size     : 13px;
+  vertical-align: middle;
+  animation     : edf-pop .25s ease;
+}
+
+/* ── TOAST ───────────────────────────────────────────────── */
+#edf-toast {
+  position      : fixed;
+  bottom        : 24px;
+  left          : 50%;
+  transform     : translateX(-50%) translateY(60px);
+  background    : #1e293b;
+  border        : 1px solid #334155;
+  border-radius : 10px;
+  color         : #e2e8f0;
+  padding       : 9px 20px;
+  font-family   : Inter, 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size     : 13px;
+  font-weight   : 500;
+  z-index       : 2147483647;
+  opacity       : 0;
+  pointer-events: none;
+  transition    : transform .3s cubic-bezier(.23,1,.32,1), opacity .3s;
+  box-shadow    : 0 4px 20px rgba(0,0,0,.5);
+}
+#edf-toast.edf-toast-show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── ANIMATIONS ──────────────────────────────────────────── */
+@keyframes edf-pop {
+  0%   { transform: scale(0);    opacity: 0; }
+  70%  { transform: scale(1.25); }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
+/* ── STATUS BAR ──────────────────────────────────────────── */
+#edf-status-bar {
+  font-size   : 11px;
+  color       : #64748b;
+  min-height  : 16px;
+  margin-bottom: 4px;
+  font-style  : italic;
+}
+
+/* ── TLD FILTER GRID ─────────────────────────────────────── */
+#edf-tld-grid {
+  display              : grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap                  : 4px;
+  margin-bottom        : 4px;
+}
+#edf-tld-grid .edf-check { font-size: 11px; color: #94a3b8; gap: 3px; }
+
+/* ── SMALL BUTTON VARIANT ────────────────────────────────── */
+.edf-btn-xs {
+  flex         : none;
+  min-width    : 0;
+  padding      : 2px 8px;
+  font-size    : 11px;
+  font-weight  : 500;
+  border-radius: 5px;
+}
+
+/* ── REOPEN BUTTON ───────────────────────────────────────── */
+#edf-reopen-btn {
+  position       : fixed;
+  bottom         : 20px;
+  right          : 20px;
+  z-index        : 2147483647;
+  width          : 48px;
+  height         : 48px;
+  background     : linear-gradient(135deg, #1d4ed8 0%, #0f172a 100%);
+  border         : 2px solid #3b82f6;
+  border-radius  : 50%;
+  box-shadow     : 0 4px 15px rgba(0,0,0,.4);
+  cursor         : pointer;
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  font-size      : 22px;
+  transition     : transform .2s, box-shadow .2s;
+}
+#edf-reopen-btn:hover     { transform: scale(1.1); box-shadow: 0 6px 20px rgba(0,0,0,.6); }
+#edf-reopen-btn.edf-hidden{ display: none; }
+
+/* ── TOOLTIP ─────────────────────────────────────────────── */
+.edf-tooltip {
+  position      : absolute;
+  z-index       : 2147483647;
+  background    : #1e293b;
+  border        : 1px solid #334155;
+  border-radius : 8px;
+  padding       : 8px 12px;
+  color         : #f1f5f9;
+  font-size     : 11px;
+  pointer-events: none;
+  box-shadow    : 0 4px 12px rgba(0,0,0,.5);
+  white-space   : nowrap;
+  line-height   : 1.4;
+  opacity       : 0;
+  transition    : opacity .15s;
+}
+.edf-tooltip.show { opacity: 1; }
+.edf-tooltip b    { color: #f59e0b; margin-right: 4px; }
+
+/* ── HIDDEN ROWS ─────────────────────────────────────────── */
+.edf-row-hidden { display: none !important; }

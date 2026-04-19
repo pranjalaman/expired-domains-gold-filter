@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Generate Extension Icons</title>
+  <style>
+    body { font-family: system-ui; background: #0f172a; color: #f1f5f9; display:flex; flex-direction:column; align-items:center; padding:40px; gap:20px; }
+    h1 { color:#f59e0b; }
+    p { color:#94a3b8; max-width:500px; text-align:center; }
+    button { background:#3b82f6; color:white; border:none; border-radius:8px; padding:12px 28px; cursor:pointer; font-size:15px; font-weight:700; }
+    button:hover { background:#2563eb; }
+    .canvases { display:flex; gap:24px; margin-top:10px; }
+    canvas { border:1px solid #334155; border-radius:8px; }
+    .note { color:#64748b; font-size:12px; }
+  </style>
+</head>
+<body>
+  <h1>🏆 Icon Generator</h1>
+  <p>Click the button to generate and download all three PNG icons needed for the extension (16×16, 48×48, 128×128).</p>
+  <button id="generateBtn">⬇ Generate & Download Icons</button>
+  <div class="canvases">
+    <div><div style="text-align:center;margin-bottom:6px;font-size:11px;color:#64748b">128×128</div><canvas id="c128" width="128" height="128"></canvas></div>
+    <div><div style="text-align:center;margin-bottom:6px;font-size:11px;color:#64748b">48×48</div><canvas id="c48"  width="48"  height="48"></canvas></div>
+    <div><div style="text-align:center;margin-bottom:6px;font-size:11px;color:#64748b">16×16</div><canvas id="c16"  width="16"  height="16"></canvas></div>
+  </div>
+  <p class="note">After downloading, move the three PNG files into the <strong>icons/</strong> folder of the extension.</p>
+
+  <script>
+    function drawIcon(ctx, size) {
+      // Background
+      ctx.fillStyle = '#0f172a';
+      ctx.beginPath();
+      const r = size * 0.18;
+      ctx.roundRect(0, 0, size, size, r);
+      ctx.fill();
+
+      // Trophy body
+      const cx   = size / 2;
+      const cy   = size / 2 - size * 0.03;
+      const tw   = size * 0.42;
+      const th   = size * 0.36;
+
+      ctx.fillStyle = '#f59e0b';
+
+      // Cup bowl
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - th * 0.1, tw * 0.5, th * 0.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Darken lower half of cup for depth
+      const grad = ctx.createLinearGradient(cx, cy - th * 0.6, cx, cy + th * 0.4);
+      grad.addColorStop(0, 'rgba(255,255,255,0.15)');
+      grad.addColorStop(1, 'rgba(0,0,0,0.25)');
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy - th * 0.1, tw * 0.5, th * 0.6, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Stem
+      ctx.fillStyle = '#d97706';
+      const stemW = size * 0.1;
+      const stemTop = cy + th * 0.5;
+      const stemH   = size * 0.14;
+      ctx.fillRect(cx - stemW / 2, stemTop, stemW, stemH);
+
+      // Base
+      const baseW = size * 0.44;
+      const baseH = size * 0.07;
+      const baseY = stemTop + stemH;
+      const br    = baseH * 0.4;
+      ctx.beginPath();
+      ctx.roundRect(cx - baseW / 2, baseY, baseW, baseH, br);
+      ctx.fill();
+
+      // Handles
+      ctx.fillStyle = '#f59e0b';
+      ctx.strokeStyle = '#f59e0b';
+      ctx.lineWidth = size * 0.065;
+      ctx.lineCap = 'round';
+
+      // Left handle
+      ctx.beginPath();
+      ctx.arc(cx - tw * 0.44, cy - th * 0.05, size * 0.1, Math.PI * 0.6, Math.PI * 1.4);
+      ctx.stroke();
+
+      // Right handle
+      ctx.beginPath();
+      ctx.arc(cx + tw * 0.44, cy - th * 0.05, size * 0.1, Math.PI * 1.6, Math.PI * 0.4);
+      ctx.stroke();
+
+      // Star / sparkle top
+      if (size >= 48) {
+        ctx.fillStyle = '#fef9c3';
+        const starSize = size * 0.07;
+        const starX = cx;
+        const starY = cy - th * 0.65;
+        drawStar(ctx, starX, starY, 5, starSize, starSize * 0.45);
+      }
+    }
+
+    function drawStar(ctx, cx, cy, spikes, outerR, innerR) {
+      let rot = (Math.PI / 2) * 3;
+      const step = Math.PI / spikes;
+      ctx.beginPath();
+      ctx.moveTo(cx, cy - outerR);
+      for (let i = 0; i < spikes; i++) {
+        ctx.lineTo(
+          cx + Math.cos(rot) * outerR,
+          cy + Math.sin(rot) * outerR
+        );
+        rot += step;
+        ctx.lineTo(
+          cx + Math.cos(rot) * innerR,
+          cy + Math.sin(rot) * innerR
+        );
+        rot += step;
+      }
+      ctx.lineTo(cx, cy - outerR);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Polyfill roundRect for older browsers
+    if (!CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function(x, y, w, h, r) {
+        this.beginPath();
+        this.moveTo(x + r, y);
+        this.lineTo(x + w - r, y);
+        this.quadraticCurveTo(x + w, y, x + w, y + r);
+        this.lineTo(x + w, y + h - r);
+        this.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        this.lineTo(x + r, y + h);
+        this.quadraticCurveTo(x, y + h, x, y + h - r);
+        this.lineTo(x, y + r);
+        this.quadraticCurveTo(x, y, x + r, y);
+        this.closePath();
+      };
+    }
+
+    function downloadCanvas(canvas, filename) {
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = filename;
+      a.click();
+    }
+
+    document.getElementById('generateBtn').addEventListener('click', () => {
+      const sizes = [128, 48, 16];
+      sizes.forEach(s => {
+        const canvas = document.getElementById(`c${s}`);
+        const ctx    = canvas.getContext('2d');
+        ctx.clearRect(0, 0, s, s);
+        drawIcon(ctx, s);
+        setTimeout(() => downloadCanvas(canvas, `icon${s}.png`), (128 - s) * 5);
+      });
+    });
+
+    // Preview on load
+    window.onload = () => {
+      [128, 48, 16].forEach(s => {
+        const canvas = document.getElementById(`c${s}`);
+        const ctx    = canvas.getContext('2d');
+        drawIcon(ctx, s);
+      });
+    };
+  </script>
+</body>
+</html>
