@@ -186,6 +186,21 @@ Star ⭐ the repo if you find it useful!
 
 ---
 
+## ☕ Support Us
+
+If this extension saved you time and helped you find great domains, consider buying us a coffee!  
+We built this for free — any support keeps us motivated to add more features. 🙏
+
+**USDT (TRC20 / TRON Network)**
+
+```
+TTQFyGT1eTawE4BW3pCvPaxC5oW7jRqLuK
+```
+
+> ⚠️ Send **USDT only** on the **TRON (TRC20)** network. Sending other coins or using a different network will result in permanent loss.
+
+---
+
 ## ⚖️ Disclaimer
 
 This extension is an independent project and is **not affiliated with ExpiredDomains.net**.  
