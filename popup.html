@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      width: 220px;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      margin: 0;
+      background: #0f1115;
+      color: #e2e8f0;
+    }
+
+    .header {
+      background: linear-gradient(135deg, #1a1d23 0%, #13161b 100%);
+      border-bottom: 1px solid #252a33;
+      padding: 14px 16px 10px;
+    }
+    .header h2 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      color: #fbbf24;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      letter-spacing: 0.2px;
+    }
+    .header h2::before {
+      content: "";
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #10b981;
+      box-shadow: 0 0 6px rgba(16, 185, 129, 0.4);
+    }
+    .header p {
+      margin: 4px 0 0;
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    .body {
+      padding: 12px 16px 16px;
+    }
+
+    label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      font-size: 13px;
+      padding: 10px;
+      border-radius: 6px;
+      margin-bottom: 4px;
+      transition: background 0.15s;
+      color: #94a3b8;
+      border: 1px solid transparent;
+    }
+    label:hover {
+      background: #1a1d23;
+    }
+    label:last-of-type { margin-bottom: 0; }
+
+    input[type="radio"] {
+      appearance: none;
+      width: 16px;
+      height: 16px;
+      border: 2px solid #3b4252;
+      border-radius: 50%;
+      background: #08090c;
+      cursor: pointer;
+      position: relative;
+      margin: 0;
+      transition: border-color 0.15s;
+      flex-shrink: 0;
+    }
+    input[type="radio"]:checked {
+      border-color: #fbbf24;
+      background: #0f1115;
+    }
+    input[type="radio"]:checked::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #fbbf24;
+      box-shadow: 0 0 6px rgba(251, 191, 36, 0.4);
+    }
+
+    .status-msg {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #64748b;
+      background: #13161b;
+      border: 1px solid #252a33;
+      padding: 8px 10px;
+      border-radius: 6px;
+      min-height: 32px;
+      display: flex;
+      align-items: center;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h2>Gold Filter</h2>
+    <p>ExpiredDomains Gold Filter</p>
+  </div>
+  <div class="body">
+    <label>
+      <input type="radio" name="activate" id="radio-active" value="true">
+      Activate
+    </label>
+    <label>
+      <input type="radio" name="activate" id="radio-inactive" value="false">
+      Deactivate
+    </label>
+    <div class="status-msg" id="status-msg"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

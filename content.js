@@ -41,6 +41,24 @@
     isClosed: false,
   };
 
+  const SVG_ICONS = {
+    filter: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>`,
+    soundOn: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>`,
+    soundOff: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="1" y1="1" x2="23" y2="23"></line><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>`,
+    minimize: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line></svg>`,
+    close: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>`,
+    scan: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>`,
+    play: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>`,
+    stop: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect></svg>`,
+    trash: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>`,
+    download: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>`,
+    copy: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`,
+    logs: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>`,
+    prev: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>`,
+    next: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`,
+    plus: `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`
+  };
+
   // FIX: How many gold domains to show per page in the panel list
   const GOLD_LIST_PAGE_SIZE = 80;
 
@@ -493,8 +511,10 @@
     if (cell && !cell.querySelector('.edf-badge')) {
       const b = document.createElement('span');
       b.className = 'edf-badge edf-badge-' + tier;
-      b.textContent = tier === 'gold' ? '🏆' : tier === 'good' ? '✅' : '';
-      if (b.textContent) cell.prepend(b);
+      const goldSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"></path></svg>`;
+      const goodSvg = `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`;
+      b.innerHTML = tier === 'gold' ? goldSvg : tier === 'good' ? goodSvg : '';
+      if (b.innerHTML) cell.prepend(b);
     }
     const d = parseRow(tr);
     if (d && cell) injectTooltip(cell, d);
@@ -582,7 +602,7 @@
 
     if (newGold > 0) {
       playGoldSound();
-      showToast(`🏆 ${newGold} GOLD domain${newGold > 1 ? 's' : ''} found!`);
+      showToast(`${SVG_ICONS.filter} ${newGold} GOLD domain${newGold > 1 ? 's' : ''} found!`);
     }
     if (rows.length > 0 && failed / rows.length > 0.15) {
       showToast(`⚠ Parse warning: ${failed}/${rows.length} rows could not be parsed`);
@@ -676,7 +696,7 @@
 
     const totalPages = getTotalPages();
     const totalStr = totalPages ? `/${totalPages}` : '';
-    updateStatusBar(`✅ Pg ${state.pageNum}${totalStr}: ${total} rows, ${newGold} 🏆 | ${criteriaSummary()}`);
+    updateStatusBar(`${SVG_ICONS.scan} Pg ${state.pageNum}${totalStr}: ${total} rows, ${newGold} gold | ${criteriaSummary()}`);
 
     const pgEl = document.getElementById('edf-page-count');
     if (pgEl && totalPages) {
@@ -738,7 +758,7 @@
     const activeKw = getURLKeyword().toLowerCase();
     container.innerHTML = KEYWORDS.map(k => `
       <button class="edf-kw-pill${activeKw === k ? ' edf-kw-active' : ''}" data-kw="${k}">
-        ${k}<span class="edf-kw-remove" data-kw="${k}" title="Remove keyword">✕</span>
+        ${k}<span class="edf-kw-remove" data-kw="${k}" title="Remove keyword">${SVG_ICONS.close}</span>
       </button>`).join('');
 
     container.querySelectorAll('.edf-kw-pill').forEach(btn => {
@@ -787,11 +807,11 @@
     panel.id = 'edf-panel';
     panel.innerHTML = `
       <div id="edf-header">
-        <span>🏆 Gold Filter</span>
+        <span>${SVG_ICONS.filter} Gold Filter</span>
         <div id="edf-header-btns">
-          <button id="edf-sound-btn" title="Toggle sound">🔊</button>
-          <button id="edf-min-btn"   title="Minimize">—</button>
-          <button id="edf-close-btn" title="Close Panel">×</button>
+          <button id="edf-sound-btn" title="Toggle sound">${state.soundEnabled ? SVG_ICONS.soundOn : SVG_ICONS.soundOff}</button>
+          <button id="edf-min-btn"   title="Minimize">${SVG_ICONS.minimize}</button>
+          <button id="edf-close-btn" title="Close Panel">${SVG_ICONS.close}</button>
         </div>
       </div>
 
@@ -807,15 +827,17 @@
             <label>Min RD  <input class="edf-num" id="c-rd"    type="number" value="${CRITERIA.minRD}"    min="0"></label>
             <label>Max Len <input class="edf-num" id="c-len"   type="number" value="${CRITERIA.maxLen}"   min="0"></label>
             <label>Max Pgs <input class="edf-num" id="c-maxpg" type="number" value="${CRITERIA.maxPages}" min="0" title="0 = scan all pages"></label>
-            <label class="edf-check" style="grid-column:1/-1;">
-              <input type="checkbox" id="c-hyp" ${CRITERIA.noHyphen ? 'checked' : ''}> No Hyphens
-            </label>
-            <label class="edf-check" style="grid-column:1/-1;">
-              <input type="checkbox" id="c-num" ${CRITERIA.noNumbers ? 'checked' : ''}> No Numbers
-            </label>
-            <label class="edf-check" style="grid-column:1/-1;">
-              <input type="checkbox" id="c-skip" ${CRITERIA.hideSkipRows ? 'checked' : ''}> Hide SKIP rows
-            </label>
+            <div style="grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 8px; margin-top: 4px;">
+              <label class="edf-check">
+                <input type="checkbox" id="c-hyp" ${CRITERIA.noHyphen ? 'checked' : ''}> No Hyphens
+              </label>
+              <label class="edf-check">
+                <input type="checkbox" id="c-num" ${CRITERIA.noNumbers ? 'checked' : ''}> No Numbers
+              </label>
+              <label class="edf-check">
+                <input type="checkbox" id="c-skip" ${CRITERIA.hideSkipRows ? 'checked' : ''}> Hide SKIP
+              </label>
+            </div>
           </div>
         </div>
 
@@ -828,8 +850,8 @@
             <button class="edf-btn edf-btn-ghost edf-btn-xs" id="edf-tld-none">None</button>
           </div>
           <div style="margin-top:6px;display:flex;gap:6px;">
-            <input class="edf-num" id="edf-tld-custom" type="text" placeholder="custom tld" style="width:100%;text-align:left;" />
-            <button class="edf-btn edf-btn-ghost edf-btn-xs" id="edf-tld-add">+TLD</button>
+            <input class="edf-num" id="edf-tld-custom" type="text" placeholder="custom tld" />
+            <button class="edf-btn edf-btn-ghost edf-btn-xs" id="edf-tld-add">${SVG_ICONS.plus} TLD</button>
           </div>
         </div>
 
@@ -838,27 +860,25 @@
           <div class="edf-section-title">Keywords</div>
           <div id="edf-kw-pills"></div>
           <div style="margin-top:6px;display:flex;gap:6px;">
-            <input class="edf-num" id="edf-kw-input" type="text" placeholder="add keyword…" style="width:100%;text-align:left;" />
-            <button class="edf-btn edf-btn-ghost edf-btn-xs" id="edf-kw-add">+KW</button>
+            <input class="edf-num" id="edf-kw-input" type="text" placeholder="add keyword…" />
+            <button class="edf-btn edf-btn-ghost edf-btn-xs" id="edf-kw-add">${SVG_ICONS.plus} KW</button>
           </div>
         </div>
 
         <!-- ACTIONS -->
         <div class="edf-section edf-actions">
-          <button id="edf-scan-btn"   class="edf-btn edf-btn-primary">🔍 Scan Page</button>
-          <button id="edf-rotate-btn" class="edf-btn edf-btn-warning">▶ Start</button>
-          <button id="edf-clear-btn"  class="edf-btn edf-btn-ghost">🗑 Clear</button>
+          <button id="edf-scan-btn"   class="edf-btn edf-btn-primary">${SVG_ICONS.scan} Scan Page</button>
+          <button id="edf-rotate-btn" class="edf-btn edf-btn-warning">${state.autoRotate ? SVG_ICONS.stop + ' Stop' : SVG_ICONS.play + ' Start'}</button>
+          <button id="edf-clear-btn"  class="edf-btn edf-btn-ghost">${SVG_ICONS.trash} Clear</button>
         </div>
 
         <!-- STATUS -->
         <div class="edf-section">
           <div id="edf-status-bar">Ready</div>
           <div id="edf-stats">
-            Gold: <b id="edf-gold-count">0</b>
-            &nbsp;|&nbsp;
-            Page: <b id="edf-page-count">—</b>
-            &nbsp;|&nbsp;
-            Domains: <b id="edf-domain-count">—</b>
+            <span>Gold: <b id="edf-gold-count">0</b></span>
+            <span>Page: <b id="edf-page-count">—</b></span>
+            <span>Domains: <b id="edf-domain-count">—</b></span>
           </div>
         </div>
 
@@ -866,23 +886,23 @@
         <div class="edf-section">
           <div class="edf-section-title">
             Gold Domains
-            <span id="edf-kw-label" style="color:#4a9eff;font-weight:400;font-size:11px;"></span>
+            <span id="edf-kw-label" style="color:#60a5fa;font-weight:400;font-size:11px;"></span>
           </div>
           <div id="edf-gold-list">
             <em style="opacity:.5;font-size:12px;">Results will appear here…</em>
           </div>
-          <div id="edf-gold-pager" style="display:none;margin-top:4px;flex;gap:6px;align-items:center;">
-            <button class="edf-btn edf-btn-ghost edf-btn-xs" id="edf-pg-prev">◀ Prev</button>
-            <span id="edf-pg-label" style="font-size:11px;flex:1;text-align:center;color:#64748b;">1 / 1</span>
-            <button class="edf-btn edf-btn-ghost edf-btn-xs" id="edf-pg-next">Next ▶</button>
+          <div id="edf-gold-pager" style="display:none;">
+            <button class="edf-btn edf-btn-ghost edf-btn-xs" id="edf-pg-prev">${SVG_ICONS.prev} Prev</button>
+            <span id="edf-pg-label">1 / 1</span>
+            <button class="edf-btn edf-btn-ghost edf-btn-xs" id="edf-pg-next">Next ${SVG_ICONS.next}</button>
           </div>
         </div>
 
         <!-- EXPORT -->
         <div class="edf-section edf-actions">
-          <button id="edf-csv-btn"  class="edf-btn edf-btn-ghost">📥 CSV</button>
-          <button id="edf-copy-btn" class="edf-btn edf-btn-ghost">📋 Copy</button>
-          <button id="edf-logs-btn" class="edf-btn edf-btn-ghost">🧾 Logs</button>
+          <button id="edf-csv-btn"  class="edf-btn edf-btn-ghost">${SVG_ICONS.download} CSV</button>
+          <button id="edf-copy-btn" class="edf-btn edf-btn-ghost">${SVG_ICONS.copy} Copy</button>
+          <button id="edf-logs-btn" class="edf-btn edf-btn-ghost">${SVG_ICONS.logs} Logs</button>
         </div>
 
       </div>
@@ -917,7 +937,7 @@
     const sndBtn = document.getElementById('edf-sound-btn');
     sndBtn.addEventListener('click', () => {
       state.soundEnabled = !state.soundEnabled;
-      sndBtn.textContent = state.soundEnabled ? '🔊' : '🔇';
+      sndBtn.innerHTML = state.soundEnabled ? SVG_ICONS.soundOn : SVG_ICONS.soundOff;
     });
 
     // NOTE: onCriteriaChanged() is now at module level — no local redefinition needed.
@@ -1086,7 +1106,8 @@
         <div class="edf-domain-actions">
           <a class="edf-quick-btn" href="https://web.archive.org/web/*/${d.domain}"                                       target="_blank">WB</a>
           <a class="edf-quick-btn" href="https://majestic.com/reports/site-explorer?oq=${d.domain}&q=${d.domain}"         target="_blank">MJ</a>
-          <a class="edf-quick-btn" href="https://ahrefs.com/site-explorer/overview/v2/subdomains/live?target=${d.domain}" target="_blank">AH</a>
+          <a class="edf-quick-btn" href="https://ahrefs.com/website-authority-checker/?input=${d.domain}" target="_blank">AH</a>
+          <a class="edf-quick-btn" href="https://ahrefs.com/website-authority-checker/?input=${d.domain}" target="_blank">AH</a>
         </div>
       </div>`).join('');
 
@@ -1106,14 +1127,14 @@
   function updateRotateBtn() {
     const btn = document.getElementById('edf-rotate-btn');
     if (!btn) return;
-    btn.textContent = state.autoRotate ? '⏹ Stop' : '▶ Start';
+    btn.innerHTML = state.autoRotate ? `${SVG_ICONS.stop} Stop` : `${SVG_ICONS.play} Start`;
     btn.classList.toggle('edf-btn-danger', state.autoRotate);
     btn.classList.toggle('edf-btn-warning', !state.autoRotate);
   }
 
   function updateStatusBar(text) {
     const el = document.getElementById('edf-status-bar');
-    if (el) el.textContent = text;
+    if (el) el.innerHTML = text;
   }
 
   function setActiveKw(kw) {
@@ -1184,7 +1205,7 @@
     const btn = document.createElement('div');
     btn.id = 'edf-reopen-btn';
     btn.className = state.isClosed ? '' : 'edf-hidden';
-    btn.innerHTML = '🏆';
+    btn.innerHTML = SVG_ICONS.filter;
     btn.title = 'Open Gold Filter';
     btn.addEventListener('click', () => {
       CRITERIA.isClosed = false;
@@ -1226,7 +1247,7 @@
   function showToast(msg) {
     let t = document.getElementById('edf-toast');
     if (!t) { t = document.createElement('div'); t.id = 'edf-toast'; document.body.appendChild(t); }
-    t.textContent = msg;
+    t.innerHTML = msg;
     t.classList.add('edf-toast-show');
     clearTimeout(t.__tmr);
     t.__tmr = setTimeout(() => t.classList.remove('edf-toast-show'), 3500);
@@ -1294,10 +1315,16 @@
     console.log('[EDF] v4.1 ready 🏆 (v0 — all bugs fixed)');
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => init());
-  } else {
-    init();
-  }
+  chrome.storage.local.get(['extensionActivated'], (res) => {
+    if (res.extensionActivated === false) {
+      console.log('[EDF] Extension is deactivated via popup.');
+      return;
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', () => init());
+    } else {
+      init();
+    }
+  });
 
 })();
