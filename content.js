@@ -1104,9 +1104,8 @@
         <span class="edf-domain-name">${d.domain}</span>
         <span class="edf-domain-meta">QS:${d.qualityScore || 0} TF:${d.tf} CF:${d.cf} BL:${d.bl} RD:${d.rd}</span>
         <div class="edf-domain-actions">
-          <a class="edf-quick-btn" href="https://web.archive.org/web/*/${d.domain}"                                       target="_blank">WB</a>
-          <a class="edf-quick-btn" href="https://majestic.com/reports/site-explorer?oq=${d.domain}&q=${d.domain}"         target="_blank">MJ</a>
-          <a class="edf-quick-btn" href="https://ahrefs.com/website-authority-checker/?input=${d.domain}" target="_blank">AH</a>
+          <a class="edf-quick-btn" href="https://web.archive.org/web/*/${d.domain}" target="_blank">WB</a>
+          <a class="edf-quick-btn" href="https://majestic.com/reports/site-explorer?oq=${d.domain}&q=${d.domain}" target="_blank">MJ</a>
           <a class="edf-quick-btn" href="https://ahrefs.com/website-authority-checker/?input=${d.domain}" target="_blank">AH</a>
         </div>
       </div>`).join('');
